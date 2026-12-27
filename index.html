@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Kits Escolares | Adesivos e Artes</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5c6778;
+      --primary: #1f4fd8;
+      --primary-soft: #eaf0ff;
+      --whatsapp: #16a34a;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 118px;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    h1 { margin: 0 0 2px; font-size: 1.25rem; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .search-input {
+      width: min(340px, 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .filters { display: flex; flex-direction: column; gap: 10px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .filter-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    main.container { padding: 20px 16px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: 0.15s ease;
+    }
+
+    .card:hover { transform: translateY(-2px); }
+    .card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(31, 79, 216, 0.12);
+    }
+
+    .check-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #94a3b8;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: transparent;
+      z-index: 2;
+    }
+
+    .card.selected .check-badge {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .thumb-wrap {
+      aspect-ratio: 16 / 7;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .watermark {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(24, 32, 44, 0.18);
+      transform: rotate(-14deg);
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .sku { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+    .title { margin: 0; font-size: 1rem; line-height: 1.25; }
+
+    .meta {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .tag.audience { background: #f1f5f9; color: #334155; }
+
+    .selection-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+      padding: 12px 16px;
+      z-index: 30;
+      transform: translateY(115%);
+      transition: transform 0.2s ease;
+    }
+
+    .selection-bar.visible { transform: translateY(0); }
+
+    .selection-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .selected-list {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      flex: 1;
+      padding-bottom: 2px;
+    }
+
+    .pill {
+      white-space: nowrap;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill button {
+      border: none;
+      background: none;
+      color: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .actions { display: flex; gap: 8px; align-items: center; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-clear { background: #f1f5f9; color: var(--text); }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+  <header>
+    <div class="container">
+      <div class="top-row">
+        <div>
+          <h1>Catálogo de Kits Escolares — Adesivos e Artes</h1>
+          <p class="subtitle">Clique nos temas para montar sua seleção e enviar no WhatsApp.</p>
+        </div>
+        <input id="searchInput" class="search-input" type="search" placeholder="Buscar por código (ex.: KE020) ou tema..." />
+      </div>
+
+      <div class="filters">
+        <div class="filter-row" id="categoryFilters">
+          <span class="filter-label">Categoria:</span>
+        </div>
+        <div class="filter-row" id="audienceFilters">
+          <span class="filter-label">Público:</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid" id="catalogGrid"></div>
+  </main>
+
+  <div class="selection-bar" id="selectionBar">
+    <div class="selection-inner">
+      <div class="selected-list" id="selectedList"></div>
+      <div class="actions">
+        <button class="btn btn-clear" type="button" id="clearBtn">Limpar</button>
+        <a class="btn btn-wa" id="whatsappBtn" href="#" target="_blank" rel="noopener">
+          Enviar no WhatsApp (<span id="selectedCount">0</span>)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "551126285188"; // Troque pelo seu número com DDI + DDD
+
+    const CATEGORIES = [
+      { id: "all", label: "Todos" },
+      { id: "sem-tema", label: "Sem tema" },
+      { id: "animes-games", label: "Animes & Games" },
+      { id: "cultura-pop", label: "Cultura Pop" },
+      { id: "esportes", label: "Esportes" },
+      { id: "temas-infantis", label: "Temas Infantis" }
+    ];
+
+    const AUDIENCES = [
+      { id: "all", label: "Todos" },
+      { id: "menino", label: "Menino" },
+      { id: "menina", label: "Menina" },
+      { id: "unissex", label: "Unissex" }
+    ];
+
+    const ITEMS = [
+      { code: "KE020", name: "Naruto", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], img: "imagens/KE020_naruto.jpg" },
+      { code: "KE007", name: "Pug", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina", "unissex"], img: "imagens/KE007_pug.jpg" },
+      { code: "KE008", name: "Panda", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina", "unissex"], img: "imagens/KE008_panda.jpg" },
+      { code: "KE009", name: "Blaze", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "unissex"], img: "imagens/KE009_blaze.jpg" },
+      { code: "KE010", name: "Frozen", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina", "unissex"], img: "imagens/KE010_frozen.jpg" },
+      { code: "KE011", name: "Sereia", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina", "unissex"], img: "imagens/KE011_sereia.jpg" },
+      { code: "KE012", name: "Estrelas", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menina", "unissex"], img: "imagens/KE012_estrelas.jpg" },
+      { code: "KE013", name: "Snoopy", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], img: "imagens/KE013_snoopy.jpg" },
+      { code: "KE014", name: "Skip Hop Girafa", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], img: "imagens/KE014_skip_hop_girafa.jpg" },
+      { code: "KE015", name: "Flamingo", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina", "unissex"], img: "imagens/KE015_flamingo.jpg" }
+    ];
+
+    let activeCategory = "all";
+    let activeAudience = "all";
+    let searchTerm = "";
+    const selectedCodes = new Set();
+
+    const audienceLabel = (a) => ({ menino: "Menino", menina: "Menina", unissex: "Unissex" }[a] || a);
+
+    function renderFilters() {
+      const catEl = document.getElementById("categoryFilters");
+      CATEGORIES.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `chip ${c.id === activeCategory ? "active" : ""}`;
+        btn.textContent = c.label;
+        btn.dataset.cat = c.id;
+        btn.onclick = () => { activeCategory = c.id; syncFilterButtons(); renderGrid(); };
+        catEl.appendChild(btn);
+      });
+
+      const audEl = document.getElementById("audienceFilters");
+      AUDIENCES.forEach(a => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `chip ${a.id === activeAudience ? "active" : ""}`;
+        btn.textContent = a.label;
+        btn.dataset.aud = a.id;
+        btn.onclick = () => { activeAudience = a.id; syncFilterButtons(); renderGrid(); };
+        audEl.appendChild(btn);
+      });
+    }
+
+    function syncFilterButtons() {
+      document.querySelectorAll("#categoryFilters .chip").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCategory));
+      document.querySelectorAll("#audienceFilters .chip").forEach(b => b.classList.toggle("active", b.dataset.aud === activeAudience));
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = "";
+      const q = searchTerm.trim().toLowerCase();
+
+      const filtered = ITEMS.filter(item => {
+        const okCat = activeCategory === "all" || item.category === activeCategory;
+        const okAud = activeAudience === "all" || (item.audiences || []).includes(activeAudience);
+        const okSearch = !q || item.name.toLowerCase().includes(q) || item.code.toLowerCase().includes(q);
+        return okCat && okAud && okSearch;
+      });
+
+      filtered.forEach(item => {
+        const isSelected = selectedCodes.has(item.code);
+        const audTags = (item.audiences || []).map(a => `<span class="tag audience">${audienceLabel(a)}</span>`).join("");
+
+        const card = document.createElement("article");
+        card.className = `card ${isSelected ? "selected" : ""}`;
+        card.innerHTML = `
+          <span class="check-badge">✓</span>
+          <div class="thumb-wrap">
+            <img src="${item.img}" alt="${item.code} - ${item.name}" draggable="false" />
+            <span class="watermark">Adesivos e Artes</span>
+          </div>
+          <div class="card-body">
+            <span class="sku">Código: ${item.code}</span>
+            <h2 class="title">${item.name}</h2>
+            <div class="meta">
+              <span class="tag">${item.categoryLabel}</span>
+              ${audTags}
+            </div>
+          </div>
+        `;
+        card.onclick = () => {
+          if (selectedCodes.has(item.code)) selectedCodes.delete(item.code);
+          else selectedCodes.add(item.code);
+          renderGrid();
+          renderSelectionBar();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSelectionBar() {
+      const bar = document.getElementById("selectionBar");
+      const list = document.getElementById("selectedList");
+      const countEl = document.getElementById("selectedCount");
+      const waBtn = document.getElementById("whatsappBtn");
+
+      const chosen = ITEMS.filter(item => selectedCodes.has(item.code));
+      countEl.textContent = chosen.length;
+
+      if (!chosen.length) { bar.classList.remove("visible"); return; }
+      bar.classList.add("visible");
+      list.innerHTML = "";
+
+      chosen.forEach(item => {
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.innerHTML = `${item.code} — ${item.name} <button type="button" title="Remover">×</button>`;
+        pill.querySelector("button").onclick = (e) => {
+          e.stopPropagation();
+          selectedCodes.delete(item.code);
+          renderGrid();
+          renderSelectionBar();
+        };
+        list.appendChild(pill);
+      });
+
+      const lines = chosen.map(i => `• ${i.code} - ${i.name}`);
+      const msg = `Olá! Tenho interesse nestes kits escolares:\n${lines.join("\n")}`;
+      waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("clearBtn").onclick = () => {
+      selectedCodes.clear();
+      renderGrid();
+      renderSelectionBar();
+    };
+
+    renderFilters();
+    renderGrid();
+    renderSelectionBar();
+  </script>
+</body>
+</html>
