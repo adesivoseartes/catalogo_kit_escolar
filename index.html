@@ -113,6 +113,8 @@
 
     .meta-row {
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       justify-content: space-between;
       align-items: center;
       margin: 18px 0 12px;
@@ -158,6 +160,13 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+    }
+
+    .img-fallback {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px;
     }
 
     .badge {
@@ -243,6 +252,7 @@
 
     .modal-top {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
@@ -348,4 +358,196 @@
 
   <script>
     const ITEMS = [
-      { code: "KE001", name: "Carros", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "unissex"], badge: null
+      { code: "KE001", name: "Carros", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE001_carros.jpg" },
+      { code: "KE002", name: "Deadpool", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE002_deadpool.jpg" },
+      { code: "KE003", name: "Vingadores", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE003_vingadores.jpg" },
+      { code: "KE004", name: "Toy Story", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE004_toystory.jpg" },
+      { code: "KE005", name: "Lhama", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE005_lhama.jpg" },
+      { code: "KE006", name: "Safari", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: "exclusivo", img: "imagens/KE006_safari.jpg" },
+      { code: "KE007", name: "Pug", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE007_pug.jpg" },
+      { code: "KE008", name: "Panda", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE008_panda.jpg" },
+      { code: "KE009", name: "Blaze", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE009_blaze.jpg" },
+      { code: "KE010", name: "Frozen", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina", "unissex"], badge: null, img: "imagens/KE010_frozen.jpg" },
+      { code: "KE011", name: "Sereia", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE011_sereia.jpg" },
+      { code: "KE012", name: "Estrelas", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menina", "unissex"], badge: "exclusivo", img: "imagens/KE012_estrelas.jpg" },
+      { code: "KE013", name: "Snoopy", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE013_snoopy.jpg" },
+      { code: "KE014", name: "Skip Hop Girafa", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE014_skip_hop_girafa.jpg" },
+      { code: "KE016", name: "Rei Leão", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE016_reileao.jpg" },
+      { code: "KE017", name: "Fortnite", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE017_fortnite.jpg" },
+      { code: "KE018", name: "Astronauta", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: "exclusivo", img: "imagens/KE018_astronauta.jpg" },
+      { code: "KE019", name: "Skye e Everest", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE019_skye_everest.jpg" },
+      { code: "KE020", name: "Naruto", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE020_naruto.jpg" },
+      { code: "KE021", name: "Jurassic World", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE021_jurassic_park.jpg" },
+      { code: "KE022", name: "Unicórnio", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE022_unicornio.jpg" },
+      { code: "KE023", name: "Sonic", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE023_sonic.jpg" },
+      { code: "KE024", name: "PSG", category: "esportes", categoryLabel: "Esportes", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE024_psg.jpg" },
+      { code: "KE025", name: "Mickey", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE025_mickey.jpg" },
+      { code: "KE026", name: "Champions League", category: "esportes", categoryLabel: "Esportes", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE026_uefa.jpg" },
+      { code: "KE028", name: "LOL Surprise", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina", "unissex"], badge: null, img: "imagens/KE028_lol.jpg" },
+      { code: "KE029", name: "Dinossauro — Fundo Verde", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: "exclusivo", img: "imagens/KE029_dinossauro.jpg" },
+      { code: "KE030", name: "Dinossauro — Fundo Amarelo", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: "exclusivo", img: "imagens/KE030_dinossauro.jpg" },
+      { code: "KE031", name: "Unicórnio — Fundo Rosa", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE031_unicornio.jpg" },
+      { code: "KE032", name: "Mulher Maravilha", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina", "unissex"], badge: null, img: "imagens/KE032_mulher_maravilha.jpg" },
+      { code: "KE033", name: "Skip Hop Rena", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina", "unissex"], badge: null, img: "imagens/KE033_skip_hop_rena.jpg" },
+      { code: "KE034", name: "Skip Hop Leopardo", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina", "unissex"], badge: null, img: "imagens/KE034_skip_hop_leopardo.jpg" },
+      { code: "KE035", name: "Hot Wheels", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE035_hot_wheels.jpg" },
+      { code: "KE036", name: "Harry Potter", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE036_harry_potter.jpg" },
+      { code: "KE037", name: "Sonic e Mario", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE037_sonic_mario.jpg" },
+      { code: "KE038", name: "PJ Masks", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE038_pjmasks.jpg" },
+      { code: "KE039", name: "Cebolinha", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE039_cebolinha.jpg" },
+      { code: "KE240", name: "As Pistas de Blue", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: "lancamento", img: "imagens/KE240_pistas_blue.jpg" },
+      { code: "KE243", name: "Cauda de Sereia", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE243_rabo_sereia.jpg" },
+      { code: "KE244", name: "One Piece — Zoro", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: "lancamento", img: "imagens/KE244_one_piece_zoro.jpg" },
+      { code: "KE245", name: "Futebol Americano — Verde", category: "esportes", categoryLabel: "Esportes", audiences: ["menino", "unissex"], badge: "exclusivo", img: "imagens/KE245_futebol_americano.jpg" },
+      { code: "KE246", name: "Futebol Americano — Preto", category: "esportes", categoryLabel: "Esportes", audiences: ["menino", "unissex"], badge: "exclusivo", img: "imagens/KE246_futebol_americano.jpg" },
+      { code: "KE247", name: "Astronauta — Espaço", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: "exclusivo", img: "imagens/KE247_astronauta_IA.jpg" },
+      { code: "KE248", name: "Harry Potter — Trio", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: "exclusivo", img: "imagens/KE248_harrypotter.jpg" },
+      { code: "KE249", name: "Cacto", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE249_cacto.jpg" },
+      { code: "KE250", name: "Moana 2", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: "lancamento", img: "imagens/KE250_moana2.jpg" },
+      { code: "KE251", name: "Capivara — Bubble Tea", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE251_capivara.jpg" },
+      { code: "KE252", name: "Stitch — Fundo Roxo", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE252_stitch_.jpg" },
+      { code: "KE253", name: "Sonic 3", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: "lancamento", img: "imagens/KE253_sonic_3.jpg" },
+      { code: "KE254", name: "Stranger Things — Demogorgon", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: "lancamento", img: "imagens/KE254_demogorgon_stranger_things.jpg" },
+      { code: "KE255", name: "Stranger Things — Mundo Invertido", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: "exclusivo", img: "imagens/KE255_stranger_things.jpg" },
+      { code: "KE256", name: "Stranger Things — Hellfire Club", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: "lancamento", img: "imagens/KE256_stranger_things.jpg" },
+      { code: "KE257", name: "Capivara — Sorvete", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE257_capivara.jpg" },
+      { code: "KE258", name: "Capivara — Princesa", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE258_capivara.jpg" },
+      { code: "KE259", name: "Kuromi", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menina"], badge: "lancamento", img: "imagens/KE259_kuromi.jpg" },
+      { code: "KE260", name: "Guerreiras K-Pop", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: "lancamento", img: "imagens/KE260_guerreiras_kpop.jpg" },
+      { code: "KE261", name: "Zoey — Guerreiras K-Pop", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: "lancamento", img: "imagens/KE261_Zoey_Guerreiras_Kpop.jpg" },
+      { code: "KE262", name: "Capivara — Arco-Íris", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE262_capivara_arcoiris.jpg" }
+    ];
+
+    const state = {
+      search: "",
+      audience: "todos",
+      category: "todos",
+      badge: "todos",
+      selected: null
+    };
+
+    const weight = { exclusivo: 0, lancamento: 1 };
+
+    const grid = document.getElementById("catalogGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resultCount = document.getElementById("resultCount");
+    const searchInput = document.getElementById("searchInput");
+    const badgeSelect = document.getElementById("badgeSelect");
+    const modal = document.getElementById("previewModal");
+    const modalImg = document.getElementById("modalImg");
+
+    function escapeAttr(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function render() {
+      const term = state.search.trim().toLowerCase();
+
+      const filtered = ITEMS
+        .filter(item => {
+          const matchSearch = !term || item.code.toLowerCase().includes(term) || item.name.toLowerCase().includes(term);
+          const matchAudience = state.audience === "todos" || item.audiences.includes(state.audience);
+          const matchCategory = state.category === "todos" || item.category === state.category;
+          const matchBadge = state.badge === "todos" || item.badge === state.badge;
+          return matchSearch && matchAudience && matchCategory && matchBadge;
+        })
+        .sort((a, b) => {
+          const wa = Object.prototype.hasOwnProperty.call(weight, a.badge) ? weight[a.badge] : 2;
+          const wb = Object.prototype.hasOwnProperty.call(weight, b.badge) ? weight[b.badge] : 2;
+          if (wa !== wb) return wa - wb;
+          return a.code.localeCompare(b.code);
+        });
+
+      resultCount.textContent = `${filtered.length} modelo${filtered.length === 1 ? "" : "s"} exibido${filtered.length === 1 ? "" : "s"} de ${ITEMS.length}`;
+      emptyState.style.display = filtered.length ? "none" : "block";
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card" data-code="${escapeAttr(item.code)}">
+          <div class="thumb-wrap">
+            ${item.badge ? `<span class="badge ${escapeAttr(item.badge)}">${item.badge === "exclusivo" ? "Exclusivo" : "Lançamento"}</span>` : ""}
+            <img src="${escapeAttr(item.img)}" alt="${escapeAttr(item.code)} - ${escapeAttr(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Imagem indisponível<br><strong>${escapeAttr(item.code)}</strong></div>'" />
+          </div>
+          <div class="card-body">
+            <span class="code">${escapeAttr(item.code)}</span>
+            <h3 class="title">${escapeAttr(item.name)}</h3>
+            <div class="tags">
+              <span class="tag">${escapeAttr(item.categoryLabel)}</span>
+              ${item.audiences.map(a => `<span class="tag">${escapeAttr(a)}</span>`).join("")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    searchInput.addEventListener("input", e => { state.search = e.target.value; render(); });
+    badgeSelect.addEventListener("change", e => { state.badge = e.target.value; render(); });
+
+    document.getElementById("audienceFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.audience = btn.dataset.audience;
+      document.querySelectorAll("#audienceFilters .chip").forEach(c => c.classList.toggle("active", c === btn));
+      render();
+    });
+
+    document.getElementById("categoryFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      document.querySelectorAll("#categoryFilters .chip").forEach(c => c.classList.toggle("active", c === btn));
+      render();
+    });
+
+    grid.addEventListener("click", e => {
+      const card = e.target.closest(".card");
+      if (!card) return;
+      const item = ITEMS.find(i => i.code === card.dataset.code);
+      if (!item) return;
+      state.selected = item;
+      document.getElementById("modalCode").textContent = item.code;
+      document.getElementById("modalTitle").textContent = item.name;
+      modalImg.src = item.img;
+      modalImg.alt = `${item.code} - ${item.name}`;
+      modal.classList.add("open");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      if (!state.selected) return;
+      const code = state.selected.code;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(code);
+        } else {
+          copyTextFallback(code);
+        }
+      } catch (_) {
+        copyTextFallback(code);
+      }
+      const btn = document.getElementById("copyCodeBtn");
+      btn.textContent = "Copiado!";
+      setTimeout(() => { btn.textContent = "Copiar código"; }, 1400);
+    });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", render);
+    } else {
+      render();
+    }
+  </script>
+</body>
+</html>
