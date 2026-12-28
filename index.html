@@ -12,9 +12,9 @@
       --muted: #636778;
       --primary: #5b21b6;
       --primary-soft: #ede9fe;
-      --exclusive-blue: #049DD9;
+      --exclusive-blue: #049dd9;
       --exclusive-blue-soft: #e2f2fa;
-      --launch-blue: #0477BF;
+      --launch-blue: #0477bf;
       --launch-blue-soft: #e0f3fb;
       --whatsapp: #16a34a;
       --border: #e5e7eb;
@@ -99,8 +99,8 @@
       .wrap { padding: 12px; }
       .filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
       .chip { flex: 0 0 auto; padding: 6px 10px; font-size: 0.8rem; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .thumb-wrap { aspect-ratio: 1 / 1; padding: 7px; }
+      .grid { grid-template-columns: 1fr; gap: 10px; }
+      .thumb-wrap { aspect-ratio: 4 / 3; padding: 8px; }
       .thumb-wrap::after { font-size: 0.7rem; }
       .card-body { padding: 9px; }
       .title { font-size: 0.86rem; }
@@ -380,12 +380,12 @@
       #categoryFilters .chip { padding: 5px 9px; }
       main.wrap { padding: 8px 10px 12px; }
       .meta-row { margin: 7px 0 8px; gap: 3px 8px; font-size: 0.72rem; line-height: 1.25; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .grid { grid-template-columns: 1fr; gap: 9px; }
       .card { min-width: 0; border-radius: 10px; }
-      .thumb-wrap { aspect-ratio: 16 / 8; padding: 5px; }
+      .thumb-wrap { aspect-ratio: 4 / 3; padding: 7px; }
       .thumb-wrap::after { font-size: 0.55rem; letter-spacing: 0.1em; }
-      .card-body { padding: 7px; gap: 4px; }
-      .title { font-size: 0.76rem; line-height: 1.2; }
+      .card-body { padding: 7px 9px 8px; gap: 2px; }
+      .title { font-size: 0.84rem; line-height: 1.25; }
       .tag { font-size: 0.62rem; padding: 2px 5px; }
       .badges { top: 5px; left: 5px; gap: 4px; max-width: calc(100% - 38px); }
       .badge { font-size: 0.56rem; padding: 2px 5px; letter-spacing: 0.02em; }
@@ -442,6 +442,7 @@
       </div>
 
       <div class="filters" id="categoryFilters">
+        <button class="chip active" data-category="todos">Todas as categorias</button>
         <button class="chip" data-category="temas-infantis">Temas Infantis</button>
         <button class="chip" data-category="cultura-pop">Cultura Pop</button>
         <button class="chip" data-category="animes-games">Animes &amp; Games</button>
@@ -455,7 +456,8 @@
   <main class="wrap">
     <div class="meta-row">
       <span id="resultCount">Carregando...</span>
-      </div>
+      <span>Exclusivos e lançamentos priorizados no topo</span>
+    </div>
     <div class="grid" id="catalogGrid"></div>
     <div class="empty" id="emptyState" style="display:none;">Nenhum modelo encontrado com os filtros atuais.</div>
   </main>
@@ -800,10 +802,6 @@
             </div>
             <div class="card-body">
               <h3 class="title"><span class="code-inline">${escapeAttr(item.code)}</span>${escapeAttr(item.name)}</h3>
-              <div class="tags">
-                ${item.categories.map(c => `<span class="tag">${escapeAttr(CATEGORY_LABELS[c])}</span>`).join("")}
-                ${item.audiences.map(a => `<span class="tag">${a === "menino" ? "Menino" : "Menina"}</span>`).join("")}
-              </div>
             </div>
           </article>
         `;
