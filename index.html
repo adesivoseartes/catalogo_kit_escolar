@@ -534,9 +534,7 @@
       whatsappBtn.removeAttribute("aria-disabled");
 
       const text = encodeURIComponent(
-        `Olá! Gostaria de pedir o kit escolar com os seguintes modelos:
-- ${labels.join("
-- ")}`
+        `Olá! Gostaria de pedir o kit escolar com os seguintes modelos:\n- ${labels.join("\n- ")}`
       );
       const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
       whatsappBtn.href = cleanNumber
