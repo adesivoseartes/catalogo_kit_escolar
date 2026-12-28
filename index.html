@@ -342,6 +342,51 @@
       cursor: not-allowed;
     }
 
+    /* Ajustes de compactação para telas pequenas */
+    @media (max-width: 720px) {
+      body { padding-bottom: 68px; }
+      header .wrap { padding: 8px 12px 7px; }
+      .top-bar { display: block; margin-bottom: 7px; }
+      h1 { font-size: 1.05rem; line-height: 1.2; }
+      .subtitle { font-size: 0.72rem; line-height: 1.25; margin-top: 2px; }
+      .controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 118px;
+        gap: 6px;
+        margin-top: 7px;
+      }
+      input[type="search"], select {
+        height: 35px;
+        min-width: 0;
+        padding: 0 8px;
+        font-size: 0.76rem;
+      }
+      .filters { gap: 6px; margin-top: 6px; padding-bottom: 1px; }
+      .chip { padding: 5px 9px; font-size: 0.74rem; line-height: 1.2; }
+      #categoryFilters .chip { padding: 5px 9px; }
+      main.wrap { padding: 8px 10px 12px; }
+      .meta-row { margin: 7px 0 8px; gap: 3px 8px; font-size: 0.72rem; line-height: 1.25; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .card { min-width: 0; border-radius: 10px; }
+      .thumb-wrap { aspect-ratio: 1 / 1; padding: 5px; }
+      .thumb-wrap::after { font-size: 0.55rem; letter-spacing: 0.1em; }
+      .card-body { padding: 7px; gap: 4px; }
+      .title { font-size: 0.76rem; line-height: 1.2; }
+      .tag { font-size: 0.62rem; padding: 2px 5px; }
+      .badge { top: 5px; left: 5px; font-size: 0.58rem; padding: 2px 5px; }
+      .select-check { top: 5px; right: 5px; width: 20px; height: 20px; }
+      .whats-inner {
+        padding: 6px 10px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 5px 8px;
+      }
+      .whats-summary { font-size: 0.72rem; line-height: 1.15; }
+      .whats-actions { gap: 5px; }
+      .btn { padding: 7px 9px; border-radius: 8px; font-size: 0.72rem; line-height: 1.1; white-space: nowrap; }
+      .btn.whatsapp { padding-left: 10px; padding-right: 10px; }
+    }
+
     .thumb-wrap::after {
       content: "ADESIVOS E ARTES";
       position: absolute;
@@ -422,7 +467,7 @@
     const ITEMS = [
       { code: "KE001", name: "Carros", categories: ["temas-infantis"], audiences: ["menino"], img: "imagens/KE001_carros.jpg" },
       { code: "KE002", name: "Deadpool", categories: ["cultura-pop"], audiences: ["menino"], img: "imagens/KE002_deadpool.jpg" },
-      { code: "KE003", name: "Vingadores", categories: ["cultura-pop"], audiences: ["menino", "menina"], img: "imagens/KE003_vingadores.jpg" },
+      { code: "KE003", name: "Vingadores", categories: ["cultura-pop"], audiences: ["menino"], img: "imagens/KE003_vingadores.jpg" },
       { code: "KE004", name: "Toy Story", categories: ["temas-infantis", "cultura-pop"], audiences: ["menino", "menina"], img: "imagens/KE004_toystory.jpg" },
       { code: "KE005", name: "Lhama", categories: ["temas-infantis"], audiences: ["menina"], img: "imagens/KE005_lhama.jpg" },
       { code: "KE006", name: "Safari", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE006_safari.jpg" },
@@ -434,7 +479,6 @@
       { code: "KE012", name: "Estrelas", categories: ["cores-estampas"], audiences: ["menina"], img: "imagens/KE012_estrelas.jpg" },
       { code: "KE013", name: "Snoopy", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE013_snoopy.jpg" },
       { code: "KE014", name: "Skip Hop Girafa", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE014_skip_hop_girafa.jpg" },
-      ,
       { code: "KE016", name: "Rei Leão", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE016_reileao.jpg" },
       { code: "KE017", name: "Fortnite", categories: ["animes-games"], audiences: ["menino"], img: "imagens/KE017_fortnite.jpg" },
       { code: "KE018", name: "Astronauta", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE018_astronauta.jpg" },
@@ -444,16 +488,16 @@
       { code: "KE022", name: "Unicórnio", categories: ["temas-infantis"], audiences: ["menina"], img: "imagens/KE022_unicornio.jpg" },
       { code: "KE023", name: "Sonic", categories: ["animes-games"], audiences: ["menino"], img: "imagens/KE023_sonic.jpg" },
       { code: "KE024", name: "PSG", categories: ["esportes"], audiences: ["menino"], img: "imagens/KE024_psg.jpg" },
-      { code: "KE025", name: "Mickey", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE025_mickey.jpg" },
+      { code: "KE025", name: "Mickey", categories: ["temas-infantis"], audiences: ["menino"], img: "imagens/KE025_mickey.jpg" },
       { code: "KE026", name: "Champions League", categories: ["esportes"], audiences: ["menino"], img: "imagens/KE026_uefa.jpg" },
       { code: "KE028", name: "LOL Surprise", categories: ["temas-infantis"], audiences: ["menina"], img: "imagens/KE028_lol.jpg" },
-      { code: "KE029", name: "Dinossauro — Fundo Verde", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE029_dinossauro.jpg" },
-      { code: "KE030", name: "Dinossauro — Fundo Amarelo", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE030_dinossauro.jpg" },
+      { code: "KE029", name: "Dinossauro — Fundo Verde", categories: ["temas-infantis"], audiences: ["menino"], img: "imagens/KE029_dinossauro.jpg" },
+      { code: "KE030", name: "Dinossauro — Fundo Amarelo", categories: ["temas-infantis"], audiences: ["menino"], img: "imagens/KE030_dinossauro.jpg" },
       { code: "KE031", name: "Unicórnio — Fundo Rosa", categories: ["temas-infantis"], audiences: ["menina"], img: "imagens/KE031_unicornio.jpg" },
       { code: "KE032", name: "Mulher Maravilha", categories: ["cultura-pop"], audiences: ["menina"], img: "imagens/KE032_mulher_maravilha.jpg" },
       { code: "KE033", name: "Skip Hop Rena", categories: ["temas-infantis"], audiences: ["menina"], img: "imagens/KE033_skip_hop_rena.jpg" },
       { code: "KE034", name: "Skip Hop Leopardo", categories: ["temas-infantis"], audiences: ["menina"], img: "imagens/KE034_skip_hop_leopardo.jpg" },
-      { code: "KE035", name: "Hot Wheels", categories: ["veiculos", "temas-infantis"], audiences: ["menino"], img: "imagens/KE035_hot_wheels.jpg" },
+      { code: "KE035", name: "Hot Wheels", categories: ["veiculos", "temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE035_hot_wheels.jpg" },
       { code: "KE036", name: "Harry Potter", categories: ["cultura-pop"], audiences: ["menino", "menina"], img: "imagens/KE036_harry_potter.jpg" },
       { code: "KE037", name: "Sonic e Mario", categories: ["animes-games"], audiences: ["menino"], img: "imagens/KE037_sonic_mario.jpg" },
       { code: "KE038", name: "PJ Masks", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE038_pjmasks.jpg" },
@@ -475,7 +519,7 @@
       { code: "KE062", name: "Corinthians", categories: ["esportes"], audiences: ["menino", "menina"], img: "imagens/KE062_corinthians.jpg" },
       { code: "KE063", name: "Flores — Fundo Rosa", categories: ["cores-estampas"], audiences: ["menina"], img: "imagens/KE063_flores_rosa.jpg" },
       { code: "KE064", name: "Flores — Fundo Roxo", categories: ["cores-estampas"], audiences: ["menina"], img: "imagens/KE064_flores_roxa.jpg" },
-      { code: "KE065", name: "Cachorros — Fundo Azul", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE065_cachorros_azul.jpg" },
+      { code: "KE065", name: "Cachorros — Fundo Azul", categories: ["temas-infantis"], audiences: ["menino"], img: "imagens/KE065_cachorros_azul.jpg" },
       { code: "KE066", name: "Cachorros — Fundo Vermelho", categories: ["temas-infantis"], audiences: ["menino", "menina"], img: "imagens/KE066_cachorros_vermelho.jpg" },
       { code: "KE068", name: "Gatinha Marie", categories: ["temas-infantis"], audiences: ["menina"], img: "imagens/KE068_gatinha_marie.jpg" },
       { code: "KE070", name: "Stranger Things — Starcourt", categories: ["cultura-pop"], audiences: ["menino", "menina"], img: "imagens/KE070_stranger_things.jpg" },
@@ -588,7 +632,7 @@
       { code: "KE210", name: "Vingadores", categories: ["cultura-pop"], audiences: ["menino", "menina"], img: "imagens/KE210_vingadores.jpg" },
       { code: "KE211", name: "Wandinha", categories: ["cultura-pop"], audiences: ["menina"], img: "imagens/KE211_wandinha.jpg" },
       { code: "KE212", name: "Roblox", categories: ["animes-games"], audiences: ["menino", "menina"], img: "imagens/KE212_roblox.jpg" },
-      { code: "KE213", name: "Preto — Sem Tema", categories: ["cores-estampas"], audiences: ["menino", "menina"], img: "imagens/KE213_preto.jpg" },
+      { code: "KE213", name: "Preto", categories: ["cores-estampas"], audiences: ["menino", "menina"], img: "imagens/KE213_preto.jpg" },
       { code: "KE214", name: "Rosa — Sem Tema", categories: ["cores-estampas"], audiences: ["menina"], img: "imagens/KE214_rosa.jpg" },
       { code: "KE215", name: "Vermelho — Sem Tema", categories: ["cores-estampas"], audiences: ["menino"], img: "imagens/KE215_vermelho.jpg" },
       { code: "KE216", name: "Azul — Sem Tema", categories: ["cores-estampas"], audiences: ["menino"], img: "imagens/KE216_azul.jpg" },
