@@ -12,10 +12,10 @@
       --muted: #636778;
       --primary: #5b21b6;
       --primary-soft: #ede9fe;
-      --accent: #db2777;
-      --accent-soft: #fce7f3;
-      --launch: #0f766e;
-      --launch-soft: #ccfbf1;
+      --exclusive-blue: #006595;
+      --exclusive-blue-soft: #e2f2fa;
+      --launch-blue: #0090d7;
+      --launch-blue-soft: #e0f3fb;
       --whatsapp: #16a34a;
       --border: #e5e7eb;
       --shadow: 0 8px 24px rgba(28, 29, 36, 0.06);
@@ -70,7 +70,7 @@
 
     .controls {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 10px;
     }
 
@@ -190,27 +190,36 @@
       padding: 8px;
     }
 
-    .badge {
+    .badges {
       position: absolute;
       top: 8px;
       left: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      z-index: 3;
+      max-width: calc(100% - 48px);
+    }
+
+    .badge {
+      position: static;
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       padding: 3px 8px;
       border-radius: 999px;
-      z-index: 3;
+      white-space: nowrap;
     }
 
     .badge.exclusivo {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--exclusive-blue);
+      color: #ffffff;
     }
 
     .badge.lancamento {
-      background: var(--launch-soft);
-      color: var(--launch);
+      background: var(--launch-blue);
+      color: #ffffff;
     }
 
     .select-check {
@@ -350,10 +359,12 @@
       h1 { font-size: 1.05rem; line-height: 1.2; }
       .subtitle { font-size: 0.72rem; line-height: 1.25; margin-top: 2px; }
       .controls {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 118px;
-        gap: 6px;
-        margin-top: 7px;
+        display: block;
+        margin-top: 6px;
+      }
+      input[type="search"] {
+        width: 100%;
+        max-width: 100%;
       }
       input[type="search"], select {
         height: 35px;
@@ -362,18 +373,22 @@
         font-size: 0.76rem;
       }
       .filters { gap: 6px; margin-top: 6px; padding-bottom: 1px; }
+      #audienceFilters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      #audienceFilters::-webkit-scrollbar { display: none; }
+      #audienceFilters .chip { flex: 0 0 auto; }
       .chip { padding: 5px 9px; font-size: 0.74rem; line-height: 1.2; }
       #categoryFilters .chip { padding: 5px 9px; }
       main.wrap { padding: 8px 10px 12px; }
       .meta-row { margin: 7px 0 8px; gap: 3px 8px; font-size: 0.72rem; line-height: 1.25; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .card { min-width: 0; border-radius: 10px; }
-      .thumb-wrap { aspect-ratio: 1 / 1; padding: 5px; }
+      .thumb-wrap { aspect-ratio: 16 / 8; padding: 5px; }
       .thumb-wrap::after { font-size: 0.55rem; letter-spacing: 0.1em; }
       .card-body { padding: 7px; gap: 4px; }
       .title { font-size: 0.76rem; line-height: 1.2; }
       .tag { font-size: 0.62rem; padding: 2px 5px; }
-      .badge { top: 5px; left: 5px; font-size: 0.58rem; padding: 2px 5px; }
+      .badges { top: 5px; left: 5px; gap: 4px; max-width: calc(100% - 38px); }
+      .badge { font-size: 0.56rem; padding: 2px 5px; letter-spacing: 0.02em; }
       .select-check { top: 5px; right: 5px; width: 20px; height: 20px; }
       .whats-inner {
         padding: 6px 10px;
@@ -412,23 +427,19 @@
       <div class="top-bar">
         <div>
           <h1>Catálogo Adesivos e Artes</h1>
-          <p class="subtitle">Toque nos modelos desejados para selecionar e enviar pelo WhatsApp</p>
+          <p class="subtitle">Selecione os modelos desejados e envie pelo WhatsApp</p>
         </div>
         <div class="controls">
-          <input id="searchInput" type="search" placeholder="Buscar por código ou tema (ex: KE257, capivara, sonic)..." />
-          <select id="badgeSelect" aria-label="Filtrar por destaque">
-            <option value="todos">Todos os destaques</option>
-            <option value="exclusivo">Exclusivos</option>
-            <option value="lancamento">Lançamentos</option>
-          </select>
+          <input id="searchInput" type="search" placeholder="Buscar por tema..." aria-label="Buscar por tema" />
         </div>
       </div>
 
       <div class="filters" id="audienceFilters">
-        <button class="chip active" data-audience="todos">Todos</button>
         <button class="chip" data-audience="menina">Menina</button>
         <button class="chip" data-audience="menino">Menino</button>
-        </div>
+        <button class="chip" data-badge="lancamento">Lançamentos</button>
+        <button class="chip" data-badge="exclusivo">Exclusivos</button>
+      </div>
 
       <div class="filters" id="categoryFilters">
         <button class="chip active" data-category="todos">Todas as categorias</button>
@@ -720,7 +731,6 @@
     const emptyState = document.getElementById("emptyState");
     const resultCount = document.getElementById("resultCount");
     const searchInput = document.getElementById("searchInput");
-    const badgeSelect = document.getElementById("badgeSelect");
     const selectionSummary = document.getElementById("selectionSummary");
     const clearSelectionBtn = document.getElementById("clearSelectionBtn");
     const whatsappBtn = document.getElementById("whatsappBtn");
@@ -786,8 +796,7 @@
         return `
           <article class="card ${isSelected ? "selected" : ""}" data-code="${escapeAttr(item.code)}">
             <div class="thumb-wrap">
-              ${hasExclusive(item) ? `<span class="badge exclusivo">Exclusivo</span>` : ""}
-              ${hasLaunch(item) ? `<span class="badge lancamento" style="${hasExclusive(item) ? "top:36px;" : ""}">Lançamento</span>` : ""}
+              ${hasExclusive(item) || hasLaunch(item) ? `<div class="badges">${hasExclusive(item) ? `<span class="badge exclusivo">Exclusivo</span>` : ""}${hasLaunch(item) ? `<span class="badge lancamento">Lançamento</span>` : ""}</div>` : ""}
               <span class="select-check" aria-hidden="true">✓</span>
               <img src="${escapeAttr(item.img)}" alt="${escapeAttr(item.code)} - ${escapeAttr(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Imagem indisponível<br><strong>${escapeAttr(item.code)}</strong></div>'" />
             </div>
@@ -806,13 +815,18 @@
     }
 
     searchInput.addEventListener("input", e => { state.search = e.target.value; render(); });
-    badgeSelect.addEventListener("change", e => { state.badge = e.target.value; render(); });
-
     document.getElementById("audienceFilters").addEventListener("click", e => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
-      state.audience = btn.dataset.audience;
-      document.querySelectorAll("#audienceFilters .chip").forEach(c => c.classList.toggle("active", c === btn));
+      if (btn.dataset.audience) {
+        state.audience = state.audience === btn.dataset.audience ? "todos" : btn.dataset.audience;
+      } else if (btn.dataset.badge) {
+        state.badge = state.badge === btn.dataset.badge ? "todos" : btn.dataset.badge;
+      }
+      document.querySelectorAll("#audienceFilters .chip").forEach(c => {
+        const active = c.dataset.audience ? state.audience === c.dataset.audience : state.badge === c.dataset.badge;
+        c.classList.toggle("active", active);
+      });
       render();
     });
 
