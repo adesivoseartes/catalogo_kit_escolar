@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo Kit Escolar Personalizado | Adesivos e Artes</title>
+  <title>Catálogo Adesivos e Artes | Kit Escolar Personalizado</title>
   <style>
     :root {
       --bg: #f7f7fb;
@@ -16,6 +16,7 @@
       --accent-soft: #fce7f3;
       --launch: #0f766e;
       --launch-soft: #ccfbf1;
+      --whatsapp: #16a34a;
       --border: #e5e7eb;
       --shadow: 0 8px 24px rgba(28, 29, 36, 0.06);
       --radius: 14px;
@@ -29,6 +30,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
+      padding-bottom: 92px;
     }
 
     header {
@@ -137,12 +139,17 @@
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .card:hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 28px rgba(28, 29, 36, 0.1);
+    }
+
+    .card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft), var(--shadow);
     }
 
     .thumb-wrap {
@@ -191,6 +198,29 @@
       color: var(--launch);
     }
 
+    .select-check {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: transparent;
+    }
+
+    .card.selected .select-check {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
     .card-body {
       padding: 12px 14px 14px;
       display: flex;
@@ -199,16 +229,16 @@
       flex: 1;
     }
 
-    .code {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
     .title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       margin: 0;
+    }
+
+    .code-inline {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 6px;
     }
 
     .tags {
@@ -228,63 +258,6 @@
       border-radius: 999px;
     }
 
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
-    }
-
-    .modal.open { display: flex; }
-
-    .modal-card {
-      background: #fff;
-      border-radius: var(--radius);
-      max-width: 900px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-    }
-
-    .modal-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .modal-card img {
-      width: 100%;
-      max-height: 60vh;
-      object-fit: contain;
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
     .empty {
       text-align: center;
       padding: 48px 16px;
@@ -293,6 +266,65 @@
       border: 1px dashed var(--border);
       border-radius: var(--radius);
     }
+
+    .whats-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 24px rgba(28, 29, 36, 0.08);
+      z-index: 30;
+    }
+
+    .whats-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .whats-summary {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .whats-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn.whatsapp {
+      background: var(--whatsapp);
+      border-color: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
@@ -300,8 +332,8 @@
     <div class="wrap">
       <div class="top-bar">
         <div>
-          <h1>Catálogo Kit Escolar Personalizado</h1>
-          <p class="subtitle">Adesivos e Artes — clique em qualquer modelo para ampliar ou copiar o código</p>
+          <h1>Catálogo Adesivos e Artes</h1>
+          <p class="subtitle">Toque nos modelos desejados para selecionar e enviar pelo WhatsApp</p>
         </div>
         <div class="controls">
           <input id="searchInput" type="search" placeholder="Buscar por código ou tema (ex: KE257, capivara, sonic)..." />
@@ -340,23 +372,19 @@
     <div class="empty" id="emptyState" style="display:none;">Nenhum modelo encontrado com os filtros atuais.</div>
   </main>
 
-  <div class="modal" id="previewModal" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-top">
-        <div>
-          <span class="code" id="modalCode"></span>
-          <h2 class="title" id="modalTitle"></h2>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn primary" id="copyCodeBtn">Copiar código</button>
-          <button class="btn" id="closeModalBtn">Fechar</button>
-        </div>
+  <div class="whats-bar">
+    <div class="whats-inner">
+      <div class="whats-summary" id="selectionSummary">Nenhum modelo selecionado</div>
+      <div class="whats-actions">
+        <button class="btn" id="clearSelectionBtn" type="button" disabled>Limpar</button>
+        <a class="btn whatsapp" id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Enviar pelo WhatsApp</a>
       </div>
-      <img id="modalImg" src="" alt="" />
     </div>
   </div>
 
   <script>
+    const WHATSAPP_NUMBER = "551126285188";
+
     const ITEMS = [
       { code: "KE001", name: "Carros", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE001_carros.jpg" },
       { code: "KE002", name: "Deadpool", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE002_deadpool.jpg" },
@@ -395,6 +423,51 @@
       { code: "KE037", name: "Sonic e Mario", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE037_sonic_mario.jpg" },
       { code: "KE038", name: "PJ Masks", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE038_pjmasks.jpg" },
       { code: "KE039", name: "Cebolinha", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE039_cebolinha.jpg" },
+      { code: "KE041", name: "Monster High", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: null, img: "imagens/KE041_monster_high.jpg" },
+      { code: "KE044", name: "Homem-Aranha", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE044_homem_aranha.jpg" },
+      { code: "KE045", name: "Among Us", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE045_among_us.jpg" },
+      { code: "KE048", name: "Ninjago", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE048_ninjago.jpg" },
+      { code: "KE049", name: "Minecraft", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE049_minecraft.jpg" },
+      { code: "KE050", name: "Pokémon", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE050_pokemon.jpg" },
+      { code: "KE051", name: "Corações", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menina"], badge: null, img: "imagens/KE051_coracao.jpg" },
+      { code: "KE052", name: "Unicórnio — Fundo Rosa", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE052_unicornio.jpg" },
+      { code: "KE055", name: "Bailarina — Fundo Rosa Claro", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE055_bailarina.jpg" },
+      { code: "KE056", name: "Capitão América", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE056_capitao_america.jpg" },
+      { code: "KE058", name: "Toy Story — Turma", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE058_toy_story.jpg" },
+      { code: "KE059", name: "Clash Royale", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE059_clash_royale.jpg" },
+      { code: "KE060", name: "LOL — Turma", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE060_lol.jpg" },
+      { code: "KE061", name: "Portugal", category: "esportes", categoryLabel: "Esportes", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE061_portugal.jpg" },
+      { code: "KE062", name: "Corinthians", category: "esportes", categoryLabel: "Esportes", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE062_corinthians.jpg" },
+      { code: "KE063", name: "Flores — Fundo Rosa", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menina"], badge: null, img: "imagens/KE063_flores_rosa.jpg" },
+      { code: "KE064", name: "Flores — Fundo Roxo", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menina"], badge: null, img: "imagens/KE064_flores_roxa.jpg" },
+      { code: "KE065", name: "Cachorros — Fundo Azul", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE065_cachorros_azul.jpg" },
+      { code: "KE066", name: "Cachorros — Fundo Vermelho", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE066_cachorros_vermelho.jpg" },
+      { code: "KE068", name: "Gatinha Marie", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: null, img: "imagens/KE068_gatinha_marie.jpg" },
+      { code: "KE070", name: "Stranger Things — Starcourt", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE070_stranger_things.jpg" },
+      { code: "KE071", name: "Ariel", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: null, img: "imagens/KE071_ariel.jpg" },
+      { code: "KE073", name: "Aurora — Bela Adormecida", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: null, img: "imagens/KE073_aurora_bela_adormecida.jpg" },
+      { code: "KE074", name: "Minnie", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: null, img: "imagens/KE074_minnie.jpg" },
+      { code: "KE075", name: "Tails", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE075_tails.jpg" },
+      { code: "KE077", name: "Goku", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE077_goku.jpg" },
+      { code: "KE079", name: "Dragon Ball — Transformações", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE079_dragonball.jpg" },
+      { code: "KE080", name: "Fundo do Mar", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE080_fundo_mar.jpg" },
+      { code: "KE081", name: "Unicórnio — Lua e Flores", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE081_unicornio.jpg" },
+      { code: "KE083", name: "Mario Bros", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE083_mario_bros.jpg" },
+      { code: "KE084", name: "Luna Lovegood", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina", "unissex"], badge: null, img: "imagens/KE084_luna_lovegood.jpg" },
+      { code: "KE085", name: "LOL Unicórnio", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE085_lol_unicornio.jpg" },
+      { code: "KE086", name: "Melancia", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina", "unissex"], badge: null, img: "imagens/KE086_melancia.jpg" },
+      { code: "KE087", name: "Vingadores — Faixas", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE087_vingadores.jpg" },
+      { code: "KE088", name: "Patrulha Canina", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE088_patrulha_canina.jpg" },
+      { code: "KE090", name: "Fortnite — Lote", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE090_fortnite.jpg" },
+      { code: "KE091", name: "Bailarina", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE091_bailarina.jpg" },
+      { code: "KE092", name: "Robô", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE092_robo.jpg" },
+      { code: "KE093", name: "Forza / Carros", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE093_forza.jpg" },
+      { code: "KE095", name: "Hogwarts", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE095_hogwarts.jpg" },
+      { code: "KE096", name: "Lego", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE096_lego.jpg" },
+      { code: "KE097", name: "Porquinho-da-Índia", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE097_porquinho_india.jpg" },
+      { code: "KE098", name: "Hot Wheels — Vermelho", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE098_hot_wheels.jpg" },
+      { code: "KE099", name: "Tinker Bell", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: null, img: "imagens/KE099_tinker_bell.jpg" },
+      { code: "KE100", name: "Skip Hop Joaninha", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE100_skip_hop_joaninha.jpg" },
       { code: "KE240", name: "As Pistas de Blue", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: "lancamento", img: "imagens/KE240_pistas_blue.jpg" },
       { code: "KE243", name: "Cauda de Sereia", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE243_rabo_sereia.jpg" },
       { code: "KE244", name: "One Piece — Zoro", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: "lancamento", img: "imagens/KE244_one_piece_zoro.jpg" },
@@ -423,7 +496,7 @@
       audience: "todos",
       category: "todos",
       badge: "todos",
-      selected: null
+      selected: new Set()
     };
 
     const weight = { exclusivo: 0, lancamento: 1 };
@@ -433,11 +506,42 @@
     const resultCount = document.getElementById("resultCount");
     const searchInput = document.getElementById("searchInput");
     const badgeSelect = document.getElementById("badgeSelect");
-    const modal = document.getElementById("previewModal");
-    const modalImg = document.getElementById("modalImg");
+    const selectionSummary = document.getElementById("selectionSummary");
+    const clearSelectionBtn = document.getElementById("clearSelectionBtn");
+    const whatsappBtn = document.getElementById("whatsappBtn");
 
     function escapeAttr(str) {
       return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function updateWhatsBar() {
+      const codes = Array.from(state.selected);
+      if (!codes.length) {
+        selectionSummary.textContent = "Nenhum modelo selecionado";
+        clearSelectionBtn.disabled = true;
+        whatsappBtn.href = "#";
+        whatsappBtn.setAttribute("aria-disabled", "true");
+        return;
+      }
+
+      const labels = codes.map(code => {
+        const item = ITEMS.find(i => i.code === code);
+        return item ? `${item.code} (${item.name})` : code;
+      });
+
+      selectionSummary.textContent = `${codes.length} selecionado${codes.length === 1 ? "" : "s"}: ${labels.join(", ")}`;
+      clearSelectionBtn.disabled = false;
+      whatsappBtn.removeAttribute("aria-disabled");
+
+      const text = encodeURIComponent(
+        `Olá! Gostaria de pedir o kit escolar com os seguintes modelos:
+- ${labels.join("
+- ")}`
+      );
+      const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
+      whatsappBtn.href = cleanNumber
+        ? `https://wa.me/${cleanNumber}?text=${text}`
+        : `https://wa.me/?text=${text}`;
     }
 
     function render() {
@@ -461,34 +565,27 @@
       resultCount.textContent = `${filtered.length} modelo${filtered.length === 1 ? "" : "s"} exibido${filtered.length === 1 ? "" : "s"} de ${ITEMS.length}`;
       emptyState.style.display = filtered.length ? "none" : "block";
 
-      grid.innerHTML = filtered.map(item => `
-        <article class="card" data-code="${escapeAttr(item.code)}">
-          <div class="thumb-wrap">
-            ${item.badge ? `<span class="badge ${escapeAttr(item.badge)}">${item.badge === "exclusivo" ? "Exclusivo" : "Lançamento"}</span>` : ""}
-            <img src="${escapeAttr(item.img)}" alt="${escapeAttr(item.code)} - ${escapeAttr(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Imagem indisponível<br><strong>${escapeAttr(item.code)}</strong></div>'" />
-          </div>
-          <div class="card-body">
-            <span class="code">${escapeAttr(item.code)}</span>
-            <h3 class="title">${escapeAttr(item.name)}</h3>
-            <div class="tags">
-              <span class="tag">${escapeAttr(item.categoryLabel)}</span>
-              ${item.audiences.map(a => `<span class="tag">${escapeAttr(a)}</span>`).join("")}
+      grid.innerHTML = filtered.map(item => {
+        const isSelected = state.selected.has(item.code);
+        return `
+          <article class="card ${isSelected ? "selected" : ""}" data-code="${escapeAttr(item.code)}">
+            <div class="thumb-wrap">
+              ${item.badge ? `<span class="badge ${escapeAttr(item.badge)}">${item.badge === "exclusivo" ? "Exclusivo" : "Lançamento"}</span>` : ""}
+              <span class="select-check" aria-hidden="true">✓</span>
+              <img src="${escapeAttr(item.img)}" alt="${escapeAttr(item.code)} - ${escapeAttr(item.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Imagem indisponível<br><strong>${escapeAttr(item.code)}</strong></div>'" />
             </div>
-          </div>
-        </article>
-      `).join("");
-    }
+            <div class="card-body">
+              <h3 class="title"><span class="code-inline">${escapeAttr(item.code)}</span>${escapeAttr(item.name)}</h3>
+              <div class="tags">
+                <span class="tag">${escapeAttr(item.categoryLabel)}</span>
+                ${item.audiences.map(a => `<span class="tag">${escapeAttr(a)}</span>`).join("")}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
 
-    function copyTextFallback(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch (_) {}
-      document.body.removeChild(ta);
+      updateWhatsBar();
     }
 
     searchInput.addEventListener("input", e => { state.search = e.target.value; render(); });
@@ -513,34 +610,18 @@
     grid.addEventListener("click", e => {
       const card = e.target.closest(".card");
       if (!card) return;
-      const item = ITEMS.find(i => i.code === card.dataset.code);
-      if (!item) return;
-      state.selected = item;
-      document.getElementById("modalCode").textContent = item.code;
-      document.getElementById("modalTitle").textContent = item.name;
-      modalImg.src = item.img;
-      modalImg.alt = `${item.code} - ${item.name}`;
-      modal.classList.add("open");
+      const code = card.dataset.code;
+      if (state.selected.has(code)) {
+        state.selected.delete(code);
+      } else {
+        state.selected.add(code);
+      }
+      render();
     });
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
-
-    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
-      if (!state.selected) return;
-      const code = state.selected.code;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(code);
-        } else {
-          copyTextFallback(code);
-        }
-      } catch (_) {
-        copyTextFallback(code);
-      }
-      const btn = document.getElementById("copyCodeBtn");
-      btn.textContent = "Copiado!";
-      setTimeout(() => { btn.textContent = "Copiar código"; }, 1400);
+    clearSelectionBtn.addEventListener("click", () => {
+      state.selected.clear();
+      render();
     });
 
     if (document.readyState === "loading") {
