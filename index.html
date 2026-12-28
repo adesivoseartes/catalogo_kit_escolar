@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo Adesivos e Artes | Kit Escolar Personalizado</title>
+  <title>Catálogo Adesivos e Artes</title>
   <style>
     :root {
       --bg: #f7f7fb;
@@ -161,6 +161,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     .thumb-wrap img {
@@ -186,6 +187,7 @@
       letter-spacing: 0.04em;
       padding: 3px 8px;
       border-radius: 999px;
+      z-index: 3;
     }
 
     .badge.exclusivo {
@@ -213,6 +215,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: transparent;
+      z-index: 3;
     }
 
     .card.selected .select-check {
@@ -325,6 +328,24 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
+
+    .thumb-wrap::after {
+      content: "ADESIVOS E ARTES";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: rgba(28, 29, 36, 0.16);
+      transform: rotate(-18deg);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 2;
+    }
   </style>
 </head>
 <body>
@@ -366,7 +387,7 @@
   <main class="wrap">
     <div class="meta-row">
       <span id="resultCount">Carregando...</span>
-      <span>Exclusivos e lançamentos priorizados no topo</span>
+      <span></span>
     </div>
     <div class="grid" id="catalogGrid"></div>
     <div class="empty" id="emptyState" style="display:none;">Nenhum modelo encontrado com os filtros atuais.</div>
@@ -400,6 +421,7 @@
       { code: "KE012", name: "Estrelas", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menina", "unissex"], badge: "exclusivo", img: "imagens/KE012_estrelas.jpg" },
       { code: "KE013", name: "Snoopy", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE013_snoopy.jpg" },
       { code: "KE014", name: "Skip Hop Girafa", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE014_skip_hop_girafa.jpg" },
+      { code: "KE015", name: "Flamingo", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE015_flamingo.jpg" },
       { code: "KE016", name: "Rei Leão", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE016_reileao.jpg" },
       { code: "KE017", name: "Fortnite", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE017_fortnite.jpg" },
       { code: "KE018", name: "Astronauta", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: "exclusivo", img: "imagens/KE018_astronauta.jpg" },
@@ -468,7 +490,42 @@
       { code: "KE098", name: "Hot Wheels — Vermelho", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE098_hot_wheels.jpg" },
       { code: "KE099", name: "Tinker Bell", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: null, img: "imagens/KE099_tinker_bell.jpg" },
       { code: "KE100", name: "Skip Hop Joaninha", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE100_skip_hop_joaninha.jpg" },
+      { code: "KE200", name: "Céu Estrelado", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE200_ceu_estrelado.jpg" },
+      { code: "KE201", name: "Tie-Dye", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menina", "unissex"], badge: null, img: "imagens/KE201_tiedye.jpg" },
+      { code: "KE203", name: "Skip Hop Girafa", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE203_skip_hop_girafa.jpg" },
+      { code: "KE204", name: "Bailarina", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE204_bailarina.jpg" },
+      { code: "KE205", name: "Bailarina Coques", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE205_bailarina.jpg" },
+      { code: "KE206", name: "Sereia (Maio)", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE206_sereia.jpg" },
+      { code: "KE207", name: "Sereia (Morena)", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE207_sereia.jpg" },
+      { code: "KE208", name: "Barcelona", category: "esportes", categoryLabel: "Esportes", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE208_barcelona.jpg" },
+      { code: "KE209", name: "Princesas", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina"], badge: null, img: "imagens/KE209_princesas.jpg" },
+      { code: "KE210", name: "Vingadores", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE210_vingadores.jpg" },
+      { code: "KE211", name: "Wandinha", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina", "unissex"], badge: null, img: "imagens/KE211_wandinha.jpg" },
+      { code: "KE212", name: "Roblox", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE212_roblox.jpg" },
+      { code: "KE213", name: "Preto — Sem Tema", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE213_preto.jpg" },
+      { code: "KE214", name: "Rosa — Sem Tema", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menina"], badge: null, img: "imagens/KE214_rosa.jpg" },
+      { code: "KE215", name: "Vermelho — Sem Tema", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE215_vermelho.jpg" },
+      { code: "KE216", name: "Azul — Sem Tema", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE216_azul.jpg" },
+      { code: "KE217", name: "Verde — Sem Tema", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE217_verde.jpg" },
+      { code: "KE218", name: "Branco — Sem Tema", category: "sem-tema", categoryLabel: "Sem tema", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE218_branco.jpg" },
+      { code: "KE220", name: "Unicórnio — Arco-Íris", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE220_unicornio.jpg" },
+      { code: "KE221", name: "Panda — Fundo Rosa", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE221_panda.jpg" },
+      { code: "KE222", name: "Dinossauro — T-Rex Verde", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE222_dinossauro.jpg" },
+      { code: "KE223", name: "Palmeiras", category: "esportes", categoryLabel: "Esportes", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE223_palmeiras.jpg" },
+      { code: "KE225", name: "Demon Slayer", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE225_demon_slayer.jpg" },
+      { code: "KE227", name: "Pantera Negra", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE227_pantera_negra.jpg" },
+      { code: "KE228", name: "BT21", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menina", "unissex"], badge: null, img: "imagens/KE228_BT21.jpg" },
+      { code: "KE229", name: "Doraemon", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE229_doraemon.jpg" },
+      { code: "KE230", name: "Fada", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: null, img: "imagens/KE230_fada.jpg" },
+      { code: "KE231", name: "Homem de Ferro", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE231_homem_ferro.jpg" },
+      { code: "KE232", name: "Xbox Series S", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: null, img: "imagens/KE232_xbox_s.jpg" },
+      { code: "KE233", name: "Nintendo Switch", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE233_nintendo_switch.jpg" },
+      { code: "KE234", name: "Roblox", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE234_roblox.jpg" },
+      { code: "KE235", name: "My Melody", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menina"], badge: null, img: "imagens/KE235_my_melody.jpg" },
+      { code: "KE238", name: "Santos", category: "esportes", categoryLabel: "Esportes", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE238_santos.jpg" },
       { code: "KE240", name: "As Pistas de Blue", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menino", "menina", "unissex"], badge: "lancamento", img: "imagens/KE240_pistas_blue.jpg" },
+      { code: "KE241", name: "Naruto e Itachi", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: "lancamento", img: "imagens/KE241_naruto_itachi.jpg" },
+      { code: "KE242", name: "Minions", category: "cultura-pop", categoryLabel: "Cultura Pop", audiences: ["menino", "menina", "unissex"], badge: null, img: "imagens/KE242_minnions.jpg" },
       { code: "KE243", name: "Cauda de Sereia", category: "temas-infantis", categoryLabel: "Temas Infantis", audiences: ["menina"], badge: "exclusivo", img: "imagens/KE243_rabo_sereia.jpg" },
       { code: "KE244", name: "One Piece — Zoro", category: "animes-games", categoryLabel: "Animes & Games", audiences: ["menino", "unissex"], badge: "lancamento", img: "imagens/KE244_one_piece_zoro.jpg" },
       { code: "KE245", name: "Futebol Americano — Verde", category: "esportes", categoryLabel: "Esportes", audiences: ["menino", "unissex"], badge: "exclusivo", img: "imagens/KE245_futebol_americano.jpg" },
